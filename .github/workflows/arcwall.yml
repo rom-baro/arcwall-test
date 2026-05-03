@@ -1,0 +1,15 @@
+name: Arcwall Security Scan
+on: [pull_request]
+jobs:
+arcwall:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v4
+- name: Arcwall Security Scan
+uses: arcwall/arcwall-action@v1
+with:
+api-key: ${{ secrets.ARCWALL_API_KEY }}
+scan-type: ai-code
+fail-on: high
+env:
+GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
